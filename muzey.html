@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muzey — onlayn chipta va ekskursiya</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=Onest:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f2ec;--surface:#fff;--ink:#1b2340;--muted:#5d6580;--line:#d9d6cc;--indigo:#1d2b5a;--teal:#12797a;--ochre:#c98a1b;--bad:#a8321f;--ok:#17703d;--onind:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10142a;--surface:#181e3b;--ink:#eceefa;--muted:#9aa2c4;--line:#2d3560;--indigo:#0b0f22;--teal:#3fc1c0;--ochre:#e5aa40;--bad:#ff8c78;--ok:#6fd49a}}
+:root[data-theme="dark"]{--bg:#10142a;--surface:#181e3b;--ink:#eceefa;--muted:#9aa2c4;--line:#2d3560;--indigo:#0b0f22;--teal:#3fc1c0;--ochre:#e5aa40;--bad:#ff8c78;--ok:#6fd49a}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.55 Onest,system-ui,sans-serif}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.2;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+header.hero{background:var(--indigo);color:var(--onind);padding:44px 20px 0;
+background-image:repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,255,255,.045) 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.045) 22px 23px)}
+.wrap{max-width:980px;margin:0 auto}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);max-width:15ch}
+.hero p{max-width:52ch;color:#cfd5f0;margin:14px 0 26px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 18px;color:#cfd5f0;text-decoration:none;border-radius:10px 10px 0 0;white-space:nowrap;font-weight:500}
+nav a[aria-current="page"]{background:var(--bg);color:var(--ink)}
+main{padding:28px 20px 60px}
+section[hidden]{display:none}
+.grid{display:grid;gap:22px;grid-template-columns:1.3fr 1fr}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.qty output{min-width:22px;text-align:center;font-weight:600}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-weight:600;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn:not(.alt){color:#0b0f22}}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:var(--bad);color:#fff}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.total{font:700 1.6rem Literata,serif}
+.msg{padding:10px 12px;border-radius:8px;margin-top:12px;font-weight:500}
+.msg.err{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.msg.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.muted{color:var(--muted);font-size:.92rem}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.bar.full i{background:var(--bad)}
+.pay{display:flex;gap:10px;margin:12px 0}
+.pay label{flex:1;margin:0;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;cursor:pointer;font-weight:600}
+.pay input{display:none}
+.pay input:checked+span{color:var(--teal)}
+.pay label:has(input:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.timer{font:700 2rem Literata,serif;color:var(--ochre)}
+.ticket{border:2px dashed var(--ochre);border-radius:14px;padding:20px;text-align:center}
+.ticket .qr{display:inline-block;background:#fff;padding:10px;border-radius:8px;margin:10px 0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+textarea{width:100%;min-height:120px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:13px/1.4 ui-monospace,monospace}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:600;background:var(--line);color:var(--ink)}
+.badge.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.badge.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.badge.wait{background:color-mix(in srgb,var(--ochre) 22%,transparent);color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:.9rem}
+.gate{max-width:420px;margin:0 auto}
+.tbl-in{padding:6px 8px;min-width:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:10px}
+.tools>div{flex:1;min-width:130px}
+.tools label{margin-top:0}
+footer{padding:20px;text-align:center}
+@media(prefers-reduced-motion:no-preference){.ticket{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.96);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>Muzeyga navbatsiz kiring</h1>
+<p>Chiptani onlayn oling, ekskursiyaga yoziling va kirishda QR-kodni ko‘rsating. Kassadagi kutish vaqti 5 daqiqadan oshmaydi.</p>
+<nav id="nav" aria-label="Bo‘limlar">
+<a href="#chipta">Chipta olish</a><a href="#ekskursiya">Ekskursiya</a><a href="#kassa">Kassa</a><a href="#boshqaruv">Boshqaruv</a>
+</nav></div></header>
+
+<main class="wrap">
+<!-- KIRISH (kassir / direktor) -->
+<div id="gate" class="card gate" hidden>
+<h2 id="gateT">Xodimlar kirishi</h2>
+<p class="muted" id="gateD"></p>
+<label for="pin">PIN-kod</label>
+<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+<button class="btn" id="pinBtn" style="margin-top:12px">Kirish</button>
+<div id="pinMsg" role="status"></div>
+<p class="muted">Demo PIN: kassir — 1111, direktor — 2222.</p>
+</div>
+<!-- CHIPTA -->
+<section id="chipta" class="grid">
+<div class="card">
+<h2>Chipta buyurtma qilish</h2>
+<label for="date">Tashrif sanasi</label>
+<input type="date" id="date">
+<div class="muted" id="capTxt" style="margin-top:8px"></div>
+<div class="bar" id="capBar" style="margin-top:6px"><i></i></div>
+<div id="cats" style="margin-top:14px"></div>
+<label for="phone">Aloqa telefon raqami</label>
+<input id="phone" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" autocomplete="tel">
+<div class="row" style="border:0;margin-top:8px"><span>Jami summa</span><span class="total" id="total">0 so‘m</span></div>
+<div id="orderMsg" role="status"></div>
+<button class="btn" id="payBtn" style="margin-top:8px">To‘lashga o‘tish</button>
+</div>
+<div class="card" id="side">
+<h3>Qanday ishlaydi</h3>
+<p class="muted">Sana, toifa va sonni tanlang. Tizim sig‘imni tekshiradi, keyin Payme yoki Click orqali to‘laysiz va noyob QR-chipta olasiz.</p>
+<p class="muted">To‘lanmagan buyurtma 15 daqiqadan keyin avtomatik bekor bo‘ladi va joy bo‘shatiladi.</p>
+<div id="payBox" hidden>
+<h3>To‘lov</h3>
+<div class="timer" id="timer">15:00</div>
+<div class="muted">Buyurtma <b id="oid"></b> uchun qolgan vaqt</div>
+<div class="pay"><label><input type="radio" name="prov" value="Payme" checked><span>Payme</span></label><label><input type="radio" name="prov" value="Click"><span>Click</span></label></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="okPay">To‘lovni tasdiqlash</button><button class="btn alt" id="noPay">Rad etish</button></div>
+<p class="muted">Demo: provayder javobi shu tugmalar orqali taqlid qilinadi. Karta ma’lumotlari saqlanmaydi.</p>
+</div>
+<div id="ticketBox" hidden></div>
+</div>
+</section>
+
+<!-- EKSKURSIYA -->
+<section id="ekskursiya" hidden>
+<div class="card"><h2>Ekskursiya seanslari</h2>
+<div class="tools">
+<div><label for="lang">Til</label><select id="lang"><option value="">Barchasi</option><option>O‘zbek</option><option>Rus</option><option>Ingliz</option></select></div>
+<div><label for="seatN">Joylar soni (guruh uchun 2 dan ko‘p)</label><input id="seatN" type="number" min="1" max="20" value="1"></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Sana</th><th>Vaqt</th><th>Til</th><th>Bo‘sh joy</th><th>Mening joylarim</th><th></th></tr></thead><tbody id="sessBody"></tbody></table></div>
+<div id="sessMsg" role="status"></div>
+</div>
+</section>
+
+<!-- KASSA -->
+<section id="kassa" hidden class="grid">
+<div class="card"><h2>Kirish nazorati</h2>
+<label for="scan">Chipta raqami (QR-kod skaneri shu maydonga yozadi)</label>
+<input id="scan" placeholder="MZ-XXXXXX">
+<button class="btn" id="scanBtn" style="margin-top:12px">Tekshirish</button>
+<div id="scanMsg" role="status"></div></div>
+<div class="card"><h2>Naqd to‘lovga sotish</h2>
+<label for="cashCat">Toifa</label><select id="cashCat"></select>
+<label for="cashN">Soni</label><input id="cashN" type="number" min="1" max="20" value="1">
+<button class="btn" id="cashBtn" style="margin-top:12px">Sotish</button>
+<div id="cashMsg" role="status"></div></div>
+<div class="card" style="grid-column:1/-1"><h2>Onlayn buyurtmani tasdiqlash</h2>
+<p class="muted">Buyurtma raqami yoki telefon bo‘yicha qidiring. To‘lanmagan buyurtmani naqd pul qabul qilib tasdiqlash mumkin.</p>
+<div class="tools"><div><label for="findQ">Buyurtma raqami yoki telefon</label><input id="findQ" placeholder="MZ-XXXXXX yoki +998..."></div><button class="btn" id="findBtn">Qidirish</button></div>
+<div id="findMsg" role="status"></div>
+<div class="scroll"><table><thead><tr><th>Raqam</th><th>Sana</th><th>Soni</th><th>Summa</th><th>Holat</th><th></th></tr></thead><tbody id="findBody"></tbody></table></div>
+</div>
+</section>
+
+<!-- BOSHQARUV -->
+<section id="boshqaruv" hidden>
+<div class="grid">
+<div class="card"><h2>Chipta narxlari</h2><div id="priceEd"></div></div>
+<div class="card"><h2>Yangi ekskursiya seansi</h2>
+<label for="nsD">Sana</label><input type="date" id="nsD">
+<label for="nsT">Vaqt</label><input type="time" id="nsT" value="11:00">
+<label for="nsL">Til</label><select id="nsL"><option>O‘zbek</option><option>Rus</option><option>Ingliz</option></select>
+<button class="btn" id="nsBtn" style="margin-top:12px">Seans yaratish</button><div id="nsMsg" role="status"></div></div>
+</div>
+<div class="card" style="margin-top:22px"><h2>Ekskursiya seanslarini tahrirlash</h2>
+<div id="admSessMsg" role="status"></div>
+<div class="scroll"><table><thead><tr><th>Sana</th><th>Vaqt</th><th>Til</th><th>Sig‘im</th><th>Band</th><th></th></tr></thead><tbody id="admSess"></tbody></table></div>
+</div>
+<div class="card" style="margin-top:22px"><h2>Sotuv va tashrif statistikasi</h2>
+<div class="tools">
+<div><label for="per">Davr</label><select id="per"><option value="d">Kunlik</option><option value="m">Oylik</option></select></div>
+<div><label for="fromD">Dan</label><input type="date" id="fromD"></div>
+<div><label for="toD">Gacha</label><input type="date" id="toD"></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Davr</th><th>Buyurtmalar</th><th>Chiptalar</th><th>Kirganlar</th><th>Tushum</th></tr></thead><tbody id="statBody"></tbody></table></div>
+<button class="btn alt" id="csvBtn" style="margin-top:12px">CSV tayyorlash</button>
+<div id="csvBox" hidden><textarea id="csvTxt" readonly aria-label="CSV"></textarea><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" id="dlBtn">Yuklab olish (.csv)</button><button class="btn alt" id="copyBtn">Nusxa olish</button></div></div>
+</div>
+</section>
+</main>
+<footer class="muted">«Muzey» loyiha ishi · MVC arxitekturasi: Model (state), View (HTML), Controller (hodisa ishlovchilari)<div><button class="btn alt sm" id="logout" hidden style="margin-top:10px">Xodim sifatida chiqish</button></div></footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- MODEL ---------- */
+var CAP=300, HOLD=15*60;
+var M={prices:{"Kattalar":40000,"Talaba":20000,"Bola (7–14 yosh)":10000},orders:[],sessions:[],seed:{}};
+try{var s=localStorage.getItem("muzey-v1");if(s){var p=JSON.parse(s);if(p&&p.orders){M=p}}}catch(e){}
+function save(){try{localStorage.setItem("muzey-v1",JSON.stringify(M))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var today=iso(new Date());
+function addDays(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+if(!M.sessions.length){[[1,"10:00","O‘zbek",20],[1,"14:00","Rus",20],[2,"11:00","Ingliz",15],[3,"10:00","O‘zbek",20],[5,"15:00","Ingliz",15]].forEach(function(x,i){M.sessions.push({id:i+1,date:addDays(x[0]),time:x[1],lang:x[2],cap:x[3],booked:[]})})}
+function seedSold(d){var h=0;for(var i=0;i<d.length;i++)h=(h*31+d.charCodeAt(i))%97;return Math.floor(CAP*(0.35+h/97*0.6))}
+function sold(d){var n=seedSold(d);M.orders.forEach(function(o){if(o.date===d&&(o.status==="To‘langan"||o.status==="Kutilmoqda"))n+=o.count});return n}
+function left(d){return Math.max(0,CAP-sold(d))}
+function som(n){return n.toLocaleString("ru-RU").replace(/,/g," ")+" so‘m"}
+function uid(){return "MZ-"+Math.random().toString(36).slice(2,8).toUpperCase()}
+function msg(el,t,k){el.innerHTML="";if(!t)return;var d=document.createElement("div");d.className="msg "+k;d.textContent=t;el.appendChild(d)}
+
+/* ---------- ROUTER ---------- */
+var role=null,PINS={kassir:"1111",direktor:"2222"};
+function allowed(h){if(h==="kassa")return role==="kassir"||role==="direktor";if(h==="boshqaruv")return role==="direktor";return true}
+function route(){var h=(location.hash||"#chipta").slice(1);if(!$(h)||h==="gate")h="chipta";var ok=allowed(h);
+["chipta","ekskursiya","kassa","boshqaruv"].forEach(function(id){$(id).hidden=id!==h||!ok});
+$("gate").hidden=ok;$("logout").hidden=!role;
+if(!ok){$("gateT").textContent=h==="kassa"?"Kassir kirishi":"Direktor kirishi";$("gateD").textContent=h==="kassa"?"Kassa bo‘limi faqat kassir va direktor uchun.":"Boshqaruv bo‘limi faqat direktor uchun.";$("pin").value="";msg($("pinMsg"),"","")}
+document.querySelectorAll("#nav a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+if(ok&&h==="ekskursiya")drawSess();if(ok&&h==="boshqaruv")drawAdmin();if(ok&&h==="kassa")drawFind()}
+window.addEventListener("hashchange",route);
+$("pinBtn").addEventListener("click",function(){var h=(location.hash||"#chipta").slice(1),p=$("pin").value.trim();
+if(h==="kassa"&&p===PINS.kassir)role="kassir";else if(p===PINS.direktor)role="direktor";
+else return msg($("pinMsg"),"PIN-kod noto‘g‘ri. Qayta urinib ko‘ring.","err");
+route()});
+$("pin").addEventListener("keydown",function(e){if(e.key==="Enter")$("pinBtn").click()});
+$("logout").addEventListener("click",function(){role=null;location.hash="#chipta";route()});
+
+/* ---------- CHIPTA ---------- */
+var qty={};Object.keys(M.prices).forEach(function(k){qty[k]=0});
+var dEl=$("date");dEl.min=today;dEl.value=addDays(1);
+function drawCats(){var h="";Object.keys(M.prices).forEach(function(k,i){h+='<div class="row"><div><b>'+k+'</b><div class="muted">'+som(M.prices[k])+'</div></div><div class="qty"><button type="button" data-k="'+k+'" data-d="-1" aria-label="'+k+' kamaytirish">−</button><output>'+(qty[k]||0)+'</output><button type="button" data-k="'+k+'" data-d="1" aria-label="'+k+' ko‘paytirish">+</button></div></div>'});$("cats").innerHTML=h}
+$("cats").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;qty[k]=Math.max(0,(qty[k]||0)+Number(b.dataset.d));drawCats();calc()});
+function count(){return Object.keys(qty).reduce(function(a,k){return a+(qty[k]||0)},0)}
+function sum(){return Object.keys(qty).reduce(function(a,k){return a+(qty[k]||0)*(M.prices[k]||0)},0)}
+function calc(){var d=dEl.value,l=d?left(d):0;$("capTxt").textContent=d?"Shu kunga qolgan joy: "+l+" / "+CAP:"Sanani tanlang";
+var pc=d?Math.round((CAP-l)/CAP*100):0;var b=$("capBar");b.className="bar"+(l===0?" full":"");b.firstElementChild.style.width=pc+"%";$("total").textContent=som(sum())}
+dEl.addEventListener("change",calc);
+
+var cur=null,tick=null;
+$("payBtn").addEventListener("click",function(){var m=$("orderMsg"),d=dEl.value,n=count();
+if(!d||d<today)return msg(m,"Bugungi yoki keyingi sanani tanlang.","err");
+if(n<1)return msg(m,"Kamida bitta chipta tanlang.","err");
+if(n>left(d))return msg(m,"Bu sanada faqat "+left(d)+" ta joy qolgan. Sonni kamaytiring yoki boshqa sanani tanlang.","err");
+if(!/^\+?[0-9 ()-]{9,17}$/.test($("phone").value.trim()))return msg(m,"Telefon raqamini to‘liq kiriting, masalan +998 90 123 45 67.","err");
+cur={id:uid(),date:d,count:n,items:JSON.parse(JSON.stringify(qty)),amount:sum(),phone:$("phone").value.trim(),status:"Kutilmoqda",channel:"Onlayn",used:false,created:Date.now()};
+M.orders.push(cur);save();msg(m,"","");$("oid").textContent=cur.id;$("payBox").hidden=false;$("ticketBox").hidden=true;$("payBtn").disabled=true;calc();run()});
+function expire(){var ch=false;M.orders.forEach(function(o){if(o.status==="Kutilmoqda"&&o!==cur&&Date.now()-o.created>=HOLD*1000){o.status="Bekor qilindi";ch=true}});if(ch){save();calc()}}
+function resume(){var p=M.orders.filter(function(o){return o.status==="Kutilmoqda"&&o.channel==="Onlayn"}).pop();if(!p)return;cur=p;$("oid").textContent=p.id;$("payBox").hidden=false;$("payBtn").disabled=true;run(Math.max(1,HOLD-Math.floor((Date.now()-p.created)/1000)))}
+function run(t0){clearInterval(tick);var t=t0||HOLD;function f(){var mm=String(Math.floor(t/60)).padStart(2,"0"),ss=String(t%60).padStart(2,"0");$("timer").textContent=mm+":"+ss;if(t--<=0){clearInterval(tick);end("Bekor qilindi","15 daqiqa ichida to‘lanmadi. Buyurtma bekor qilindi va joy bo‘shatildi.")}}f();tick=setInterval(f,1000)}
+function end(st,t){if(!cur)return;cur.status=st;save();$("payBox").hidden=true;$("payBtn").disabled=false;msg($("orderMsg"),t,"err");cur=null;calc()}
+$("noPay").addEventListener("click",function(){clearInterval(tick);if(cur)cur.status="To‘lanmagan";save();$("payBox").hidden=true;$("payBtn").disabled=false;msg($("orderMsg"),"To‘lov rad etildi. Boshqa to‘lov usulini sinab ko‘ring: buyurtma 15 daqiqa saqlanmaydi, qayta buyurtma bering.","err");cur=null;calc()});
+$("okPay").addEventListener("click",function(){if(!cur)return;clearInterval(tick);cur.status="To‘langan";cur.provider=document.querySelector('input[name=prov]:checked').value;save();$("payBox").hidden=true;$("payBtn").disabled=false;showTicket(cur);cur=null;qty={};Object.keys(M.prices).forEach(function(k){qty[k]=0});drawCats();calc()});
+function showTicket(o){var b=$("ticketBox");b.hidden=false;b.innerHTML='<div class="ticket"><h3>Elektron chipta</h3><div class="muted">'+o.date+' · '+o.count+' kishi</div><div class="qr" id="qr"></div><div><b>'+o.id+'</b></div><div class="muted">Kirishda QR-kodni skanerga ko‘rsating</div></div>';
+try{new QRCode($("qr"),{text:o.id,width:150,height:150})}catch(e){$("qr").textContent=o.id}}
+
+/* ---------- EKSKURSIYA ---------- */
+var myId;try{myId=localStorage.getItem("muzey-me");if(!myId){myId="me-"+Math.random().toString(36).slice(2,7);localStorage.setItem("muzey-me",myId)}}catch(e){myId="me-"+Math.random().toString(36).slice(2,7)}
+function mineN(s){return s.booked.filter(function(x){return x===myId}).length}
+function drawSess(){var f=$("lang").value,h="";M.sessions.filter(function(s){return !f||s.lang===f}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)}).forEach(function(s){var fr=s.cap-s.booked.length,mn=mineN(s);
+h+="<tr><td>"+s.date+"</td><td>"+s.time+"</td><td>"+s.lang+"</td><td>"+fr+" / "+s.cap+"</td><td>"+(mn?'<span class="badge ok">'+mn+' ta</span>':"—")+"</td><td><button class=\"btn sm\" data-s=\""+s.id+"\" data-a=\"b\""+(fr<1?" disabled":"")+">Yozilish</button> "+(mn?'<button class="btn bad sm" data-s="'+s.id+'" data-a="x">Bekor qilish</button>':"")+"</td></tr>"});
+$("sessBody").innerHTML=h||'<tr><td colspan="6" class="muted">Bu til bo‘yicha seans yo‘q. Boshqa tilni tanlang.</td></tr>'}
+$("lang").addEventListener("change",drawSess);
+$("sessBody").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var s=M.sessions.filter(function(x){return x.id==b.dataset.s})[0];if(!s)return;var m=$("sessMsg");
+if(b.dataset.a==="b"){var n=parseInt($("seatN").value,10);if(!(n>=1&&n<=20))return msg(m,"Joylar sonini 1 dan 20 gacha kiriting.","err");var fr=s.cap-s.booked.length;
+if(n>fr)return msg(m,fr<1?"Seans to‘lgan.":"Bu seansda faqat "+fr+" ta joy qolgan. Sonni kamaytiring.","err");
+for(var i=0;i<n;i++)s.booked.push(myId);msg(m,s.date+" "+s.time+" seansiga "+n+" ta joy band qilindi"+(n>1?" (guruh buyurtmasi).":"."),"ok")}
+else{var k=mineN(s);s.booked=s.booked.filter(function(x){return x!==myId});msg(m,"Yozuv bekor qilindi, "+k+" ta joy bo‘shatildi.","ok")}save();drawSess()});
+
+/* ---------- KASSA ---------- */
+$("scanBtn").addEventListener("click",function(){var id=$("scan").value.trim().toUpperCase(),o=M.orders.filter(function(x){return x.id===id})[0],m=$("scanMsg");
+if(!o)return msg(m,"Chipta topilmadi. Raqamni tekshirib qayta kiriting.","err");
+if(o.status!=="To‘langan")return msg(m,"Chipta yaroqsiz: buyurtma holati — "+o.status+".","err");
+if(o.date!==today)return msg(m,"Chipta boshqa sana uchun ("+o.date+").","err");
+if(o.used)return msg(m,"Chipta avval ishlatilgan. Kirishga ruxsat yo‘q.","err");
+o.used=true;save();msg(m,"Chipta haqiqiy. "+o.count+" kishi kirishi mumkin.","ok")});
+function fillCash(){$("cashCat").innerHTML=Object.keys(M.prices).map(function(k){return "<option>"+k+"</option>"}).join("")}
+$("cashBtn").addEventListener("click",function(){var n=parseInt($("cashN").value,10),k=$("cashCat").value,m=$("cashMsg");
+if(!(n>0))return msg(m,"Sonni kiriting.","err");if(n>left(today))return msg(m,"Bugun faqat "+left(today)+" ta joy qoldi.","err");
+var it={};it[k]=n;var o={id:uid(),date:today,count:n,items:it,amount:n*M.prices[k],phone:"",status:"To‘langan",channel:"Kassa",used:true,created:Date.now()};
+M.orders.push(o);save();msg(m,n+" ta chipta sotildi: "+som(o.amount)+" (naqd).","ok")});
+
+/* ---------- KASSA: onlayn buyurtmani tasdiqlash ---------- */
+var BADGE={"To‘langan":"ok","Kutilmoqda":"wait","To‘lanmagan":"bad","Bekor qilindi":"bad"};
+function drawFind(){var q=$("findQ").value.trim().toUpperCase(),qd=q.replace(/\D/g,"");
+var L=M.orders.filter(function(o){if(!q)return o.channel==="Onlayn"&&(o.status==="Kutilmoqda"||o.status==="To‘lanmagan");return o.id===q||(qd.length>=4&&(o.phone||"").replace(/\D/g,"").indexOf(qd)>-1)}).slice(-10).reverse();
+var h="";L.forEach(function(o){var can=o.status==="Kutilmoqda"||o.status==="To‘lanmagan";h+='<tr><td>'+o.id+'</td><td>'+o.date+'</td><td>'+o.count+'</td><td>'+som(o.amount)+'</td><td><span class="badge '+(BADGE[o.status]||"")+'">'+o.status+'</span></td><td>'+(can?'<button class="btn sm" data-id="'+o.id+'">Naqd qabul qilish</button>':"")+'</td></tr>'});
+$("findBody").innerHTML=h||'<tr><td colspan="6" class="muted">'+(q?"Buyurtma topilmadi. Raqam yoki telefonni tekshiring.":"Tasdiqlashni kutayotgan onlayn buyurtma yo‘q.")+'</td></tr>'}
+$("findBtn").addEventListener("click",drawFind);
+$("findQ").addEventListener("keydown",function(e){if(e.key==="Enter")drawFind()});
+$("findBody").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var o=M.orders.filter(function(x){return x.id===b.dataset.id})[0],m=$("findMsg");if(!o)return;
+if(o.status==="To‘lanmagan"&&o.count>left(o.date))return msg(m,"Bu sanada joy yetmaydi: qolgani "+left(o.date)+" ta.","err");
+if(cur&&cur.id===o.id){clearInterval(tick);$("payBox").hidden=true;$("payBtn").disabled=false;cur=null}
+o.status="To‘langan";o.provider="Naqd";o.channel="Kassa";save();msg(m,o.id+" buyurtmasi tasdiqlandi: "+som(o.amount)+" (naqd). Chipta raqami: "+o.id+".","ok");drawFind();calc()});
+
+/* ---------- BOSHQARUV ---------- */
+var LANGS=["O‘zbek","Rus","Ingliz"];
+function drawAdminSess(){var h="";M.sessions.slice().sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)}).forEach(function(s){
+h+='<tr><td><input class="tbl-in" type="date" data-s="'+s.id+'" data-f="date" value="'+s.date+'" aria-label="Sana"></td>'+
+'<td><input class="tbl-in" type="time" data-s="'+s.id+'" data-f="time" value="'+s.time+'" aria-label="Vaqt"></td>'+
+'<td><select class="tbl-in" data-s="'+s.id+'" data-f="lang" aria-label="Til">'+LANGS.map(function(l){return "<option"+(l===s.lang?" selected":"")+">"+l+"</option>"}).join("")+'</select></td>'+
+'<td><input class="tbl-in" type="number" min="1" max="200" data-s="'+s.id+'" data-f="cap" value="'+s.cap+'" style="max-width:80px" aria-label="Sig‘im"></td>'+
+'<td>'+s.booked.length+'</td><td><button class="btn bad sm" data-s="'+s.id+'" data-a="del">O‘chirish</button></td></tr>'});
+$("admSess").innerHTML=h||'<tr><td colspan="6" class="muted">Seans yo‘q. Yuqoridagi shakldan yangi seans yarating.</td></tr>'}
+$("admSess").addEventListener("change",function(e){var t=e.target,id=t.dataset.s,f=t.dataset.f,m=$("admSessMsg");if(!id||!f)return;
+var s=M.sessions.filter(function(x){return String(x.id)===id})[0];if(!s)return;var v=t.value;
+if(f==="cap"){v=parseInt(v,10);if(!(v>=1))return msg(m,"Sig‘im 1 dan kam bo‘lmasligi kerak.","err")||drawAdminSess();if(v<s.booked.length){msg(m,"Sig‘imni "+s.booked.length+" tadan kamaytirib bo‘lmaydi: shuncha joy band.","err");return drawAdminSess()}}
+else if(!v){msg(m,"Maydon bo‘sh bo‘lishi mumkin emas.","err");return drawAdminSess()}
+s[f]=v;save();msg(m,"Seans yangilandi.","ok");drawAdminSess()});
+$("admSess").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.dataset.s,m=$("admSessMsg");
+if(b.dataset.a==="del"){b.dataset.a="del2";b.textContent="Aniq o‘chirilsinmi?";return}
+if(b.dataset.a==="del2"){M.sessions=M.sessions.filter(function(x){return String(x.id)!==id});save();msg(m,"Seans o‘chirildi.","ok");drawAdminSess()}});
+function statData(){var per=$("per").value,fr=$("fromD").value,to=$("toD").value,by={};
+M.orders.filter(function(o){return o.status==="To‘langan"&&(!fr||o.date>=fr)&&(!to||o.date<=to)}).forEach(function(o){var k=per==="m"?o.date.slice(0,7):o.date,r=by[k]||(by[k]={o:0,t:0,v:0,a:0});r.o++;r.t+=o.count;r.v+=o.used?o.count:0;r.a+=o.amount});
+return {by:by,ds:Object.keys(by).sort()}}
+function drawStats(){var S=statData(),rows="";S.ds.forEach(function(d){var r=S.by[d];rows+="<tr><td>"+d+"</td><td>"+r.o+"</td><td>"+r.t+"</td><td>"+r.v+"</td><td>"+som(r.a)+"</td></tr>"});
+$("statBody").innerHTML=rows||'<tr><td colspan="5" class="muted">Tanlangan davrda sotuv yo‘q. Davrni kengaytiring yoki chipta soting.</td></tr>';
+$("csvTxt").value=(($("per").value==="m")?"oy":"sana")+",buyurtmalar,chiptalar,kirganlar,tushum\n"+S.ds.map(function(d){var r=S.by[d];return [d,r.o,r.t,r.v,r.a].join(",")}).join("\n")}
+["per","fromD","toD"].forEach(function(id){$(id).addEventListener("change",drawStats)});
+function drawAdmin(){var h="";Object.keys(M.prices).forEach(function(k){h+='<div class="row"><label style="margin:0" for="p-'+k+'">'+k+'</label><input id="p-'+k+'" data-k="'+k+'" type="number" min="0" step="1000" value="'+M.prices[k]+'" style="max-width:130px"></div>'});$("priceEd").innerHTML=h;
+drawAdminSess();drawStats()}
+$("priceEd").addEventListener("change",function(e){var k=e.target.dataset.k;if(k){M.prices[k]=Math.max(0,Number(e.target.value)||0);save();drawCats();calc()}});
+$("nsBtn").addEventListener("click",function(){var d=$("nsD").value,t=$("nsT").value;if(!d||!t||d<today)return msg($("nsMsg"),"Bugungi yoki keyingi sana va vaqtni kiriting.","err");
+M.sessions.push({id:Date.now(),date:d,time:t,lang:$("nsL").value,cap:20,booked:[]});save();msg($("nsMsg"),"Seans yaratildi.","ok")});
+$("csvBtn").addEventListener("click",function(){drawStats();$("csvBox").hidden=false});
+$("dlBtn").addEventListener("click",function(){try{var b=new Blob(["\ufeff"+$("csvTxt").value],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="muzey-statistika-"+($("per").value==="m"?"oylik":"kunlik")+".csv";document.body.appendChild(a);a.click();a.remove()}catch(e){$("csvTxt").select()}});
+$("copyBtn").addEventListener("click",function(){var t=$("csvTxt");t.select();try{document.execCommand("copy")}catch(e){}});
+
+drawCats();expire();calc();fillCash();resume();route();setInterval(expire,30000);
+})();
+</script>
+</body>
+</html>
