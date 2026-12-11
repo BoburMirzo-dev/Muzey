@@ -104,6 +104,13 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _length(self):
+        """Content-Length ni xavfsiz o‘qiydi; noto‘g‘ri bo‘lsa -1 qaytaradi."""
+        try:
+            return int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return -1
+
     def do_GET(self):
         u = urlparse(self.path)
         if u.path in ("/", "/muzey.html"):
@@ -120,7 +127,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if urlparse(self.path).path != "/api/memories":
             return self._send(404, {"error": "topilmadi"})
-        n = int(self.headers.get("Content-Length") or 0)
+        n = self._length()
         if not 0 < n <= 10_000:
             return self._send(413, {"error": "so‘rov hajmi noto‘g‘ri"})
         try:
@@ -132,7 +139,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_PUT(self):
         if urlparse(self.path).path != "/api/state":
             return self._send(404, {"error": "topilmadi"})
-        n = int(self.headers.get("Content-Length") or 0)
+        n = self._length()
         if not 0 < n <= MAX_BODY:
             return self._send(413, {"error": "so‘rov hajmi noto‘g‘ri"})
         try:
