@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muzey — onlayn chipta va ekskursiya</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=Onest:wght@400;500;600&display=swap">
+<title>Muzey — meros, xotira va hissiyot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@500;700&family=Amiri:wght@700&family=Onest:wght@400;500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -18,7 +18,67 @@ h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.2;margin:0}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 header.hero{background:var(--indigo);color:var(--onind);padding:44px 20px 0;
-background-image:repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,255,255,.045) 22px 23px),repeating-linear-gradient(-45deg,transparent 0 22px,rgba(255,255,255,.045) 22px 23px)}
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23e5aa40' stroke-opacity='.28' stroke-width='1'%3E%3Crect x='16' y='16' width='40' height='40'/%3E%3Crect x='16' y='16' width='40' height='40' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");position:relative}
+.eyebrow{font:600 .8rem Onest,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ochre);margin:0 0 10px}
+.hero h1{font-family:Amiri,Literata,serif}
+.atlas{height:12px;background:repeating-linear-gradient(90deg,var(--ochre) 0 14px,var(--teal) 14px 28px,var(--bad) 28px 42px,var(--indigo) 42px 56px)}
+.orn{display:flex;align-items:center;gap:12px;color:var(--ochre);margin:0 0 6px}.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--line)}
+.halls{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:18px}
+.hall{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ochre);border-radius:50% 50% 12px 12px/80px 80px 12px 12px;padding:64px 22px 24px;text-align:center}
+.hall .no{font:700 2.2rem Amiri,serif;color:var(--teal)}
+.hall p{margin:8px 0 0;color:var(--muted)}
+.quote{font:500 clamp(1.2rem,3vw,1.7rem)/1.4 Literata,serif;text-align:center;max-width:34ch;margin:34px auto 20px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a.btn{text-decoration:none;display:inline-block}
+.moods{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.moods label{margin:0;flex:0 0 auto;border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:500}
+.moods input{position:absolute;opacity:0;width:1px;height:1px}
+.moods label:has(input:checked){border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--teal)}
+.moods label:has(input:focus-visible){outline:3px solid var(--ochre)}
+.mem{font:15px/1.5 Onest,system-ui,sans-serif}
+.note{border-left:4px solid var(--ochre);background:var(--bg);border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 12px}
+.note b{font-family:Literata,serif}.note q{display:block;margin:6px 0;quotes:none}
+.mz{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:22px}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pic{position:relative;height:150px;background:var(--indigo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='150' viewBox='0 0 120 150'%3E%3Cg fill='none' stroke='%23e5aa40' stroke-opacity='.8' stroke-width='2'%3E%3Cpath d='M30 130V70a30 30 0 0 1 60 0v60z'/%3E%3Cpath d='M42 130V72a18 18 0 0 1 36 0v58' stroke='%233fc1c0'/%3E%3Cpath d='M60 14v14M54 21h12'/%3E%3C/g%3E%3C/svg%3E") center/auto 100% no-repeat}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mc .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mc .bd .btn{margin-top:auto;text-align:center}
+.near li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.near{list-style:none;margin:10px 0 0;padding:0}
+nav a{display:flex;align-items:center;gap:6px}nav a i{display:none;font-style:normal}
+.staffl{margin-top:8px}.staffl a{color:var(--teal);margin:0 6px}
+@media(max-width:760px){
+header.hero{padding:26px 16px 22px}
+.hero h1{font-size:2rem;max-width:none}.hero p{font-size:.95rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--indigo);border-top:3px solid var(--ochre);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;overflow:visible;gap:2px}
+nav a{flex:1;flex-direction:column;gap:2px;padding:6px 0;font-size:.64rem;min-width:0;border-radius:10px;text-align:center}
+nav a i{display:block;font-size:1.25rem;line-height:1}
+nav a[aria-current="page"]{background:rgba(255,255,255,.14);color:var(--ochre)}
+nav .staff{display:none}
+body{padding-bottom:84px}
+main{padding:20px 14px 40px}
+.card{padding:18px}
+}
+.tk{position:relative;max-width:340px;margin:0 auto;padding:3px;border-radius:26px;background:linear-gradient(115deg,#e5aa40,#3fc1c0,#e9567a,#7b83f5,#e5aa40);background-size:300% 100%;animation:holo 7s linear infinite;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@keyframes holo{to{background-position:300% 0}}
+.tk .in{background:radial-gradient(circle at 15% 8%,rgba(229,170,64,.16),transparent 55%),repeating-linear-gradient(45deg,transparent 0 26px,rgba(229,170,64,.06) 26px 27px),repeating-linear-gradient(-45deg,transparent 0 26px,rgba(229,170,64,.06) 26px 27px),#10142a;border-radius:23px;color:#eceefa;padding:22px 20px 0;overflow:hidden;text-align:left}
+.tk .eb{font:600 .78rem Onest,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e5aa40;text-align:center}
+.tk .sub{text-align:center;color:#cfd5f0;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;margin:8px 0 12px}
+.tk h3{font:700 1.7rem/1.15 Literata,serif;color:#fff}
+.tk .fx,.tk .zal{background:linear-gradient(90deg,#e5aa40,#3fc1c0,#e9567a,#7b83f5,#e5aa40);background-size:300% 100%;animation:holo 5s linear infinite}
+.tk .zal{margin:10px 0 14px;font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;-webkit-background-clip:text;background-clip:text;color:transparent}
+.tk dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.tk dt{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#9aa2c4}.tk dd{margin:2px 0 0;font-weight:600}
+.tk .wide{grid-column:1/-1}
+.tk .st{height:12px;margin:18px -20px 0;-webkit-mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 18px);mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 18px)}
+.tk .bt{margin:0 -20px;padding:22px 20px 20px;text-align:center;border-top:2px dashed rgba(229,170,64,.6);position:relative;margin-top:16px}
+.tk .bt::before,.tk .bt::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--surface)}
+.tk .bt::before{left:-12px}.tk .bt::after{right:-12px}
+.tk .big{font:700 1.05rem/1.25 Literata,serif;text-transform:uppercase;color:#fff}
+.qrb{display:inline-block;padding:10px;background:#fff;border-radius:14px;margin:14px 0 6px;outline:2px dashed #e5aa40;outline-offset:5px}.qrb img,.qrb canvas{display:block}
+.tk .tag{font:italic .82rem Literata,serif;color:#cfd5f0}
+.dlrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.tk,.tk .fx,.tk .zal{animation:none}}
+.dbst{font-size:.82rem;margin-top:8px}.dbst.on{color:var(--ok)}.dbst.off{color:var(--bad)}
 .wrap{max-width:980px;margin:0 auto}
 .hero h1{font-size:clamp(2.2rem,6vw,3.6rem);max-width:15ch}
 .hero p{max-width:52ch;color:#cfd5f0;margin:14px 0 26px}
@@ -78,11 +138,13 @@ footer{padding:20px;text-align:center}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-<h1>Muzeyga navbatsiz kiring</h1>
-<p>Chiptani onlayn oling, ekskursiyaga yoziling va kirishda QR-kodni ko‘rsating. Kassadagi kutish vaqti 5 daqiqadan oshmaydi.</p>
+<p class="eyebrow">Meros · Xotira · Hissiyot</p>
+<h1>Tarixni ko‘rmang — his qiling</h1>
+<p>Bobolarimiz qo‘li bilan yaratilgan ustaxonalar, Ipak yo‘li sadolari va sizning xotirangiz bir joyda uchrashadi. Chipta — shunchaki eshik; asosiysi, ichkarida tuyg‘u sizni kutadi.</p>
 <nav id="nav" aria-label="Bo‘limlar">
-<a href="#chipta">Chipta olish</a><a href="#ekskursiya">Ekskursiya</a><a href="#kassa">Kassa</a><a href="#boshqaruv">Boshqaruv</a>
+<a href="#meros"><i aria-hidden="true">❖</i><span>Meros</span></a><a href="#muzeylar"><i aria-hidden="true">◈</i><span>Muzeylar</span></a><a href="#xotira"><i aria-hidden="true">❀</i><span>Xotira</span></a><a href="#chipta"><i aria-hidden="true">✦</i><span>Chipta</span></a><a href="#ekskursiya"><i aria-hidden="true">✧</i><span>Ekskursiya</span></a><a href="#kassa" class="staff"><span>Kassa</span></a><a href="#boshqaruv" class="staff"><span>Boshqaruv</span></a>
 </nav></div></header>
+<div class="atlas" aria-hidden="true"></div>
 
 <main class="wrap">
 <!-- KIRISH (kassir / direktor) -->
@@ -95,8 +157,45 @@ footer{padding:20px;text-align:center}
 <div id="pinMsg" role="status"></div>
 <p class="muted">Demo PIN: kassir — 1111, direktor — 2222.</p>
 </div>
+<!-- MEROS -->
+<section id="meros">
+<div class="orn" aria-hidden="true">❖</div>
+<h2 style="text-align:center">Uch zal — uch tuyg‘u</h2>
+<div class="halls">
+<article class="hall"><div class="no">I</div><h3>Ipak yo‘li sadolari</h3><p>Karvonlar izi, ipak va ziravor hidi. Savdo — faqat tovar emas, odamlar o‘rtasidagi do‘stlik edi.</p></article>
+<article class="hall"><div class="no">II</div><h3>Ustalar qo‘li</h3><p>Kulol, zargar, naqqosh va kashtado‘z. Har bir naqshda sabr va muhabbat yashirin.</p></article>
+<article class="hall"><div class="no">III</div><h3>So‘z va xattotlik</h3><p>Qalam va siyoh bilan ko‘chirilgan bilim. Qadimgi satrlar bugun ham yurakka tegadi.</p></article>
+</div>
+<p class="quote">«Muzey — o‘tmishning xotirasi va kelajakning ildizi.»</p>
+<div class="cta"><a class="btn" href="#chipta">Tashrifga yozilish</a><a class="btn alt" href="#xotira">Xotira daftarini ochish</a></div>
+</section>
+<!-- MUZEYLAR -->
+<section id="muzeylar" hidden>
+<div class="card"><h2>Yaqindagi muzeylar</h2>
+<p class="muted">Joylashuvingizni aniqlasak, sizga eng yaqin muzeylarni ko‘rsatamiz. Aniqlamasangiz, Toshkent markazi (Amir Temur xiyoboni) asos qilib olinadi.</p>
+<button class="btn" id="geoBtn" type="button">Joylashuvimni aniqlash</button>
+<div id="geoMsg" role="status"></div>
+<ul class="near" id="nearList" aria-live="polite"></ul></div>
+<h2 style="margin-top:28px">O‘zbekistonning mashhur muzeylari</h2>
+<div class="mz" id="mzGrid"></div>
+<p class="muted" style="margin-top:14px">Ish vaqti va narxlar o‘zgarishi mumkin — borishdan oldin muzeyning rasmiy kanalidan tekshiring. Masofa to‘g‘ri chiziq bo‘yicha taxminiy hisoblanadi. Rasm qo‘shish uchun fayllarni <b>img/temur.jpg</b>, <b>img/tarix.jpg</b> kabi nom bilan shu papkaga qo‘ying.</p>
+</section>
+<!-- XOTIRA DAFTARI -->
+<section id="xotira" hidden class="grid">
+<div class="card"><h2>Xotira daftari</h2>
+<p class="muted">Muzeyda nimani his qildingiz? Bir-ikki jumla qoldiring — u keyingi mehmonlarga ilhom bo‘ladi.</p>
+<form id="memForm" novalidate>
+<label for="mName">Ismingiz (ixtiyoriy)</label><input id="mName" maxlength="40" autocomplete="given-name">
+<fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:600">Qanday tuyg‘u?</legend>
+<div class="moods"><label><input type="radio" name="mood" value="Faxr" checked>Faxr</label><label><input type="radio" name="mood" value="Hayrat">Hayrat</label><label><input type="radio" name="mood" value="Sog‘inch">Sog‘inch</label><label><input type="radio" name="mood" value="Ilhom">Ilhom</label></div></fieldset>
+<label for="mText">Xotirangiz</label><textarea id="mText" class="mem" maxlength="600" placeholder="Masalan: bobomning kulolchilik chinnisiga o‘xshash piyolani ko‘rib, yuragim hovliqdi…"></textarea>
+<div class="muted" id="mCnt">0 / 600 (kamida 10 belgi)</div>
+<button class="btn" type="submit" style="margin-top:12px">Daftarga yozish</button></form>
+<div id="memMsg" role="status"></div></div>
+<div class="card"><h3>Mehmonlar yozganlari</h3><div id="memList" aria-live="polite"></div></div>
+</section>
 <!-- CHIPTA -->
-<section id="chipta" class="grid">
+<section id="chipta" class="grid" hidden>
 <div class="card">
 <h2>Chipta buyurtma qilish</h2>
 <label for="date">Tashrif sanasi</label>
@@ -144,7 +243,7 @@ footer{padding:20px;text-align:center}
 <label for="scan">Chipta raqami (QR-kod skaneri shu maydonga yozadi)</label>
 <input id="scan" placeholder="MZ-XXXXXX">
 <button class="btn" id="scanBtn" style="margin-top:12px">Tekshirish</button>
-<div id="scanMsg" role="status"></div></div>
+<div id="scanMsg" role="status"></div><div id="scanTk" style="margin-top:16px"></div></div>
 <div class="card"><h2>Naqd to‘lovga sotish</h2>
 <label for="cashCat">Toifa</label><select id="cashCat"></select>
 <label for="cashN">Soni</label><input id="cashN" type="number" min="1" max="20" value="1">
@@ -184,7 +283,7 @@ footer{padding:20px;text-align:center}
 </div>
 </section>
 </main>
-<footer class="muted">«Muzey» loyiha ishi · MVC arxitekturasi: Model (state), View (HTML), Controller (hodisa ishlovchilari)<div><button class="btn alt sm" id="logout" hidden style="margin-top:10px">Xodim sifatida chiqish</button></div></footer>
+<footer class="muted"><div class="atlas" aria-hidden="true" style="max-width:280px;margin:0 auto 14px;border-radius:6px"></div>«Muzey» loyiha ishi · MVC: Model (state), View (HTML), Controller (hodisalar) · Python + SQLite<div class="staffl">Xodimlar uchun: <a href="#kassa">Kassa</a><a href="#boshqaruv">Boshqaruv</a></div><div id="dbSt" class="dbst" role="status"></div><div><button class="btn alt sm" id="logout" hidden style="margin-top:10px">Xodim sifatida chiqish</button></div></footer>
 
 <script>
 (function(){
@@ -193,7 +292,13 @@ footer{padding:20px;text-align:center}
 var CAP=300, HOLD=15*60;
 var M={prices:{"Kattalar":40000,"Talaba":20000,"Bola (7–14 yosh)":10000},orders:[],sessions:[],seed:{}};
 try{var s=localStorage.getItem("muzey-v1");if(s){var p=JSON.parse(s);if(p&&p.orders){M=p}}}catch(e){}
-function save(){try{localStorage.setItem("muzey-v1",JSON.stringify(M))}catch(e){}}
+var online=false,tmr=null;
+function saveLocal(){try{localStorage.setItem("muzey-v1",JSON.stringify(M))}catch(e){}}
+function save(){saveLocal();if(online){clearTimeout(tmr);tmr=setTimeout(push,400)}}
+function setDb(ok){var e=document.getElementById("dbSt");e.textContent=ok?"Ma’lumotlar bazasi (SQLite) ulangan":"Server topilmadi — ma’lumotlar brauzer xotirasida saqlanmoqda";e.className="dbst "+(ok?"on":"off")}
+function push(){fetch("/api/state",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(M)}).then(function(r){setDb(r.ok)}).catch(function(){setDb(false)})}
+function boot(cb){if(location.protocol==="file:"){setDb(false);return cb()}
+fetch("/api/state").then(function(r){return r.json()}).then(function(d){online=true;if(d&&d.prices&&d.orders){M=d;M.seed=M.seed||{};saveLocal()}else push();setDb(true);cb()}).catch(function(){setDb(false);cb()})}
 var $=function(id){return document.getElementById(id)};
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 var today=iso(new Date());
@@ -209,22 +314,22 @@ function msg(el,t,k){el.innerHTML="";if(!t)return;var d=document.createElement("
 /* ---------- ROUTER ---------- */
 var role=null,PINS={kassir:"1111",direktor:"2222"};
 function allowed(h){if(h==="kassa")return role==="kassir"||role==="direktor";if(h==="boshqaruv")return role==="direktor";return true}
-function route(){var h=(location.hash||"#chipta").slice(1);if(!$(h)||h==="gate")h="chipta";var ok=allowed(h);
-["chipta","ekskursiya","kassa","boshqaruv"].forEach(function(id){$(id).hidden=id!==h||!ok});
+function route(){var h=(location.hash||"#meros").slice(1);if(!$(h)||h==="gate")h="meros";var ok=allowed(h);
+["meros","muzeylar","xotira","chipta","ekskursiya","kassa","boshqaruv"].forEach(function(id){$(id).hidden=id!==h||!ok});
 $("gate").hidden=ok;$("logout").hidden=!role;
 if(!ok){$("gateT").textContent=h==="kassa"?"Kassir kirishi":"Direktor kirishi";$("gateD").textContent=h==="kassa"?"Kassa bo‘limi faqat kassir va direktor uchun.":"Boshqaruv bo‘limi faqat direktor uchun.";$("pin").value="";msg($("pinMsg"),"","")}
 document.querySelectorAll("#nav a").forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-if(ok&&h==="ekskursiya")drawSess();if(ok&&h==="boshqaruv")drawAdmin();if(ok&&h==="kassa")drawFind()}
+if(ok&&h==="muzeylar")drawMuz();if(ok&&h==="xotira")drawMem();if(ok&&h==="ekskursiya")drawSess();if(ok&&h==="boshqaruv")drawAdmin();if(ok&&h==="kassa")drawFind()}
 window.addEventListener("hashchange",route);
-$("pinBtn").addEventListener("click",function(){var h=(location.hash||"#chipta").slice(1),p=$("pin").value.trim();
+$("pinBtn").addEventListener("click",function(){var h=(location.hash||"#meros").slice(1),p=$("pin").value.trim();
 if(h==="kassa"&&p===PINS.kassir)role="kassir";else if(p===PINS.direktor)role="direktor";
 else return msg($("pinMsg"),"PIN-kod noto‘g‘ri. Qayta urinib ko‘ring.","err");
 route()});
 $("pin").addEventListener("keydown",function(e){if(e.key==="Enter")$("pinBtn").click()});
-$("logout").addEventListener("click",function(){role=null;location.hash="#chipta";route()});
+$("logout").addEventListener("click",function(){role=null;location.hash="#meros";route()});
 
 /* ---------- CHIPTA ---------- */
-var qty={};Object.keys(M.prices).forEach(function(k){qty[k]=0});
+var qty={};
 var dEl=$("date");dEl.min=today;dEl.value=addDays(1);
 function drawCats(){var h="";Object.keys(M.prices).forEach(function(k,i){h+='<div class="row"><div><b>'+k+'</b><div class="muted">'+som(M.prices[k])+'</div></div><div class="qty"><button type="button" data-k="'+k+'" data-d="-1" aria-label="'+k+' kamaytirish">−</button><output>'+(qty[k]||0)+'</output><button type="button" data-k="'+k+'" data-d="1" aria-label="'+k+' ko‘paytirish">+</button></div></div>'});$("cats").innerHTML=h}
 $("cats").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;qty[k]=Math.max(0,(qty[k]||0)+Number(b.dataset.d));drawCats();calc()});
@@ -248,8 +353,37 @@ function run(t0){clearInterval(tick);var t=t0||HOLD;function f(){var mm=String(M
 function end(st,t){if(!cur)return;cur.status=st;save();$("payBox").hidden=true;$("payBtn").disabled=false;msg($("orderMsg"),t,"err");cur=null;calc()}
 $("noPay").addEventListener("click",function(){clearInterval(tick);if(cur)cur.status="To‘lanmagan";save();$("payBox").hidden=true;$("payBtn").disabled=false;msg($("orderMsg"),"To‘lov rad etildi. Boshqa to‘lov usulini sinab ko‘ring: buyurtma 15 daqiqa saqlanmaydi, qayta buyurtma bering.","err");cur=null;calc()});
 $("okPay").addEventListener("click",function(){if(!cur)return;clearInterval(tick);cur.status="To‘langan";cur.provider=document.querySelector('input[name=prov]:checked').value;save();$("payBox").hidden=true;$("payBtn").disabled=false;showTicket(cur);cur=null;qty={};Object.keys(M.prices).forEach(function(k){qty[k]=0});drawCats();calc()});
-function showTicket(o){var b=$("ticketBox");b.hidden=false;b.innerHTML='<div class="ticket"><h3>Elektron chipta</h3><div class="muted">'+o.date+' · '+o.count+' kishi</div><div class="qr" id="qr"></div><div><b>'+o.id+'</b></div><div class="muted">Kirishda QR-kodni skanerga ko‘rsating</div></div>';
-try{new QRCode($("qr"),{text:o.id,width:150,height:150})}catch(e){$("qr").textContent=o.id}}
+function mask(p){var d=(p||"").replace(/\D/g,"");return d.length>6?"+"+d.slice(0,5)+" ••• •• "+d.slice(-2):"Mehmon"}
+function dmy(s){var a=s.split("-");return a[2]+"."+a[1]+"."+a[0]}
+function kind(o){var it=o.items||{},r=Object.keys(it).filter(function(k){return it[k]>0}).map(function(k){return k+" × "+it[k]});return r.join(", ")||"Standart kirish"}
+function tkWrap(o){return '<div data-tkw><div class="tk"><div class="in"><div class="eb">Meros · Xotira · Hissiyot</div><div class="sub">Elektron chipta</div><h3>Tarixni ko‘rmang — his qiling</h3><div class="zal">I zal — Ipak yo‘li sadolari</div><dl><div class="wide"><dt>Chipta turi</dt><dd>'+esc(kind(o))+'</dd></div><div><dt>Sana</dt><dd>'+dmy(o.date)+'</dd></div><div><dt>Kishi</dt><dd>'+o.count+' nafar</dd></div><div class="wide"><dt>Mehmon</dt><dd>'+esc(mask(o.phone))+'</dd></div></dl><div class="st fx"></div>'+
+'<div class="bt"><div class="big">Muzey — meros,<br>xotira, hissiyot</div><div class="qrb"></div><div><b>'+o.id+'</b></div><div class="tag">Chipta — shunchaki eshik; asosiysi, ichkarida tuyg‘u sizni kutadi.</div></div></div></div>'+
+'<div class="dlrow"><button class="btn sm" data-dl="t" data-id="'+o.id+'">Chiptani rasm qilib yuklash</button><button class="btn alt sm" data-dl="q" data-id="'+o.id+'">Faqat QR-kod</button></div></div>'}
+function mkTk(box,o){box.innerHTML=tkWrap(o);var q=box.querySelector(".qrb");try{new QRCode(q,{text:o.id,width:150,height:150})}catch(e){q.textContent=o.id}}
+function showTicket(o){var b=$("ticketBox");b.hidden=false;mkTk(b,o)}
+function save2(c,o,suffix){c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=suffix+o.id+".png";document.body.appendChild(a);a.click();a.remove()})}
+function drawPng(o,qc,only){var W=only?640:720,H=only?740:1620,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+function rr(a,b,w,k,r){x.beginPath();x.roundRect(a,b,w,k,r)}
+if(only){x.fillStyle="#fff";x.fillRect(0,0,W,H);x.drawImage(qc,40,40,560,560);x.fillStyle="#10142a";x.textAlign="center";x.font="700 44px Onest,sans-serif";x.fillText(o.id,W/2,680);return c}
+var g=x.createLinearGradient(0,0,W,H);["#e5aa40","#3fc1c0","#e9567a","#7b83f5","#e5aa40"].forEach(function(k,i){g.addColorStop(i/4,k)});
+rr(0,0,W,H,56);x.fillStyle=g;x.fill();rr(8,8,W-16,H-16,50);x.fillStyle="#10142a";x.fill();
+x.textAlign="center";var S="Onest,sans-serif",L="Literata,Georgia,serif";
+x.fillStyle="#e5aa40";x.font="600 28px "+S;x.fillText("MEROS · XOTIRA · HISSIYOT",W/2,92);
+x.fillStyle="#cfd5f0";x.font="500 24px "+S;x.fillText("ELEKTRON CHIPTA",W/2,142);
+x.fillStyle="#fff";x.font="700 64px "+L;x.fillText("Tarixni ko‘rmang",W/2,250);x.fillText("— his qiling",W/2,326);
+x.fillStyle=g;x.font="700 28px "+S;x.fillText("I ZAL — IPAK YO‘LI SADOLARI",W/2,402);
+x.textAlign="left";function f(l,v,a,b,w){x.fillStyle="#9aa2c4";x.font="500 22px "+S;x.fillText(l,a,b);x.fillStyle="#eceefa";x.font="600 38px "+S;x.fillText(v,a,b+48,w)}
+f("CHIPTA TURI",kind(o),64,480,W-128);f("SANA",dmy(o.date),64,600,300);f("KISHI",o.count+" nafar",390,600,260);f("MEHMON",mask(o.phone),64,720,W-128);
+["#f08a6c","#e5aa40","#3fc1c0","#7b83f5"].forEach(function(k,i){for(var n=i;n*28<W-16;n+=4){x.fillStyle=k;x.fillRect(8+n*28,850,24,22)}});
+x.setLineDash([14,10]);x.strokeStyle="#e5aa40";x.lineWidth=3;x.beginPath();x.moveTo(40,940);x.lineTo(W-40,940);x.stroke();x.setLineDash([]);
+x.globalCompositeOperation="destination-out";[0,W].forEach(function(a){x.beginPath();x.arc(a,940,34,0,7);x.fill()});x.globalCompositeOperation="source-over";
+x.textAlign="center";x.fillStyle="#fff";x.font="700 44px "+L;x.fillText("MUZEY — MEROS,",W/2,1030);x.fillText("XOTIRA, HISSIYOT",W/2,1086);
+rr(190,1130,340,340,24);x.fillStyle="#fff";x.fill();if(qc)x.drawImage(qc,205,1145,310,310);
+x.fillStyle="#eceefa";x.font="700 34px "+S;x.fillText(o.id,W/2,1520);
+x.fillStyle="#cfd5f0";x.font="italic 24px "+L;x.fillText("Chipta — shunchaki eshik; asosiysi, ichkarida tuyg‘u sizni kutadi.",W/2,1572,W-90);return c}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-dl]");if(!b)return;var o=M.orders.filter(function(z){return z.id===b.dataset.id})[0];if(!o)return;
+var qc=b.closest("[data-tkw]").querySelector(".qrb canvas"),only=b.dataset.dl==="q";if(only&&!qc)return;
+var go=function(){save2(drawPng(o,qc,only),o,only?"qr-":"chipta-")};(document.fonts&&document.fonts.load?Promise.all([document.fonts.load("700 40px Literata"),document.fonts.load("600 30px Onest")]).then(go,go):go())});
 
 /* ---------- EKSKURSIYA ---------- */
 var myId;try{myId=localStorage.getItem("muzey-me");if(!myId){myId="me-"+Math.random().toString(36).slice(2,7);localStorage.setItem("muzey-me",myId)}}catch(e){myId="me-"+Math.random().toString(36).slice(2,7)}
@@ -265,12 +399,12 @@ for(var i=0;i<n;i++)s.booked.push(myId);msg(m,s.date+" "+s.time+" seansiga "+n+"
 else{var k=mineN(s);s.booked=s.booked.filter(function(x){return x!==myId});msg(m,"Yozuv bekor qilindi, "+k+" ta joy bo‘shatildi.","ok")}save();drawSess()});
 
 /* ---------- KASSA ---------- */
-$("scanBtn").addEventListener("click",function(){var id=$("scan").value.trim().toUpperCase(),o=M.orders.filter(function(x){return x.id===id})[0],m=$("scanMsg");
+$("scanBtn").addEventListener("click",function(){$("scanTk").innerHTML="";var id=$("scan").value.trim().toUpperCase(),o=M.orders.filter(function(x){return x.id===id})[0],m=$("scanMsg");
 if(!o)return msg(m,"Chipta topilmadi. Raqamni tekshirib qayta kiriting.","err");
 if(o.status!=="To‘langan")return msg(m,"Chipta yaroqsiz: buyurtma holati — "+o.status+".","err");
 if(o.date!==today)return msg(m,"Chipta boshqa sana uchun ("+o.date+").","err");
 if(o.used)return msg(m,"Chipta avval ishlatilgan. Kirishga ruxsat yo‘q.","err");
-o.used=true;save();msg(m,"Chipta haqiqiy. "+o.count+" kishi kirishi mumkin.","ok")});
+o.used=true;save();msg(m,"Chipta haqiqiy. "+o.count+" kishi kirishi mumkin.","ok");mkTk($("scanTk"),o)});
 function fillCash(){$("cashCat").innerHTML=Object.keys(M.prices).map(function(k){return "<option>"+k+"</option>"}).join("")}
 $("cashBtn").addEventListener("click",function(){var n=parseInt($("cashN").value,10),k=$("cashCat").value,m=$("cashMsg");
 if(!(n>0))return msg(m,"Sonni kiriting.","err");if(n>left(today))return msg(m,"Bugun faqat "+left(today)+" ta joy qoldi.","err");
@@ -323,7 +457,40 @@ $("csvBtn").addEventListener("click",function(){drawStats();$("csvBox").hidden=f
 $("dlBtn").addEventListener("click",function(){try{var b=new Blob(["\ufeff"+$("csvTxt").value],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="muzey-statistika-"+($("per").value==="m"?"oylik":"kunlik")+".csv";document.body.appendChild(a);a.click();a.remove()}catch(e){$("csvTxt").select()}});
 $("copyBtn").addEventListener("click",function(){var t=$("csvTxt");t.select();try{document.execCommand("copy")}catch(e){}});
 
-drawCats();expire();calc();fillCash();resume();route();setInterval(expire,30000);
+/* ---------- MUZEYLAR ---------- */
+var MUZ=[
+{id:"temur",n:"Amir Temur muzeyi",c:"Toshkent",a:"Amir Temur shoh ko‘chasi, 1",t:"10:00–17:00",lat:41.3115,lng:69.28,d:"Temuriylar davri tarixi va madaniyati. Gumbaz shaklidagi bino ichi nafis naqshlarga boy."},
+{id:"tarix",n:"O‘zbekiston tarixi davlat muzeyi",c:"Toshkent",a:"Sharof Rashidov shoh ko‘chasi, 3",t:"Du–Sha 10:00–17:00",lat:41.3125,lng:69.2705,d:"Eng qadimgi davrlardan bugungigacha: Termiz buddaviy san’ati, Temuriylar sovutlari va zamonaviy multimedia zallari."},
+{id:"amaliy",n:"Amaliy san’at muzeyi",c:"Toshkent",a:"Rakatboshi ko‘chasi, 15",lat:41.3045,lng:69.277,d:"Ganch o‘ymakorligi va yog‘och naqshlarga boy tarixiy uyda milliy hunarmandchilik namunalari."},
+{id:"behzod",n:"Behzod nomidagi Sharq miniatyura san’ati muzeyi",c:"Toshkent",a:"Sharof Rashidov shoh ko‘chasi, 40",lat:41.303,lng:69.272,d:"Sharq miniatyura san’atining nozik chizgilari va rang uyg‘unligi."},
+{id:"savitskiy",n:"Savitskiy nomidagi san’at muzeyi",c:"Nukus",a:"Nukus shahri, Qoraqalpog‘iston",lat:42.46,lng:59.61,d:"Markaziy Osiyodagi noyob san’at to‘plamlaridan biri."},
+{id:"ulugbek",n:"Ulug‘bek rasadxonasi muzeyi",c:"Samarqand",a:"Samarqand shahri",lat:39.675,lng:66.996,d:"Buyuk olim Mirzo Ulug‘bekning astronomiya merosi."},
+{id:"ark",n:"Ark qal’asi",c:"Buxoro",a:"Buxoro shahri",lat:39.7747,lng:64.4115,d:"Buxoro hukmdorlarining qadimiy qal’asi va muzey majmuasi."},
+{id:"ichan",n:"Ichan-Qala",c:"Xiva",a:"Xiva shahri, Xorazm",lat:41.3783,lng:60.3597,d:"Xivaning ichki shahri — ochiq osmon ostidagi tirik muzey."}];
+var base={lat:41.3111,lng:69.2797};
+function km(a,b){var r=Math.PI/180,x=(b.lat-a.lat)*r,y=(b.lng-a.lng)*r,q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(y/2)*Math.sin(y/2);return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
+function mapUrl(m){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(m.n+", "+m.a)}
+function drawMuz(){var L=MUZ.map(function(m){return {m:m,k:km(base,m)}}).sort(function(a,b){return a.k-b.k}),n="",g="";
+L.slice(0,4).forEach(function(x){n+='<li><span><b>'+x.m.n+'</b><br><span class="muted">'+x.m.c+'</span></span><span>'+(x.k<10?x.k.toFixed(1):Math.round(x.k))+' km</span></li>'});
+$("nearList").innerHTML=n;
+L.forEach(function(x){var m=x.m;g+='<article class="mc"><div class="pic" role="img" aria-label="'+m.n+'"><img src="img/'+m.id+'.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div class="bd"><h3>'+m.n+'</h3><div class="muted">'+m.c+' · '+m.a+(m.t?' · '+m.t:"")+'</div><p style="margin:4px 0">'+m.d+'</p><a class="btn alt sm" target="_blank" rel="noopener" href="'+mapUrl(m)+'">Xaritada ochish</a></div></article>'});
+$("mzGrid").innerHTML=g}
+$("geoBtn").addEventListener("click",function(){var m=$("geoMsg");if(!navigator.geolocation)return msg(m,"Brauzeringiz joylashuvni qo‘llamaydi. Toshkent markazi asos qilindi.","err");
+navigator.geolocation.getCurrentPosition(function(p){base={lat:p.coords.latitude,lng:p.coords.longitude};msg(m,"Joylashuvingiz aniqlandi.","ok");drawMuz()},function(){msg(m,"Joylashuv ruxsati berilmadi. Toshkent markazi asos qilindi.","err")},{timeout:8000})});
+/* ---------- XOTIRA DAFTARI ---------- */
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function drawMem(){var L=(M.memories||[]).slice().reverse().slice(0,30),h="";
+L.forEach(function(m){h+='<div class="note"><b>'+esc(m.mood)+'</b><q>'+esc(m.text)+'</q><span class="muted">— '+esc(m.name||"Mehmon")+(m.date?" · "+esc(String(m.date).slice(0,10)):"")+'</span></div>'});
+$("memList").innerHTML=h||'<p class="muted">Daftar hali bo‘sh. Birinchi xotirani siz qoldiring.</p>'}
+$("mText").addEventListener("input",function(){$("mCnt").textContent=this.value.length+" / 600 (kamida 10 belgi)"});
+$("memForm").addEventListener("submit",function(e){e.preventDefault();var t=$("mText").value.trim(),m=$("memMsg");
+if(t.length<10)return msg(m,"Xotirangizni kamida 10 belgi bilan yozing.","err");
+var o={name:$("mName").value.trim().slice(0,40),mood:document.querySelector("input[name=mood]:checked").value,text:t.slice(0,600),date:new Date().toISOString().slice(0,10)};
+M.memories.push(o);saveLocal();
+if(online)fetch("/api/memories",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(r){setDb(r.ok)}).catch(function(){setDb(false)});
+$("mText").value="";$("mCnt").textContent="0 / 600 (kamida 10 belgi)";msg(m,"Rahmat! Xotirangiz daftarga yozildi.","ok");drawMem()});
+function init(){M.memories=M.memories||[];qty={};Object.keys(M.prices).forEach(function(k){qty[k]=0});drawCats();expire();calc();fillCash();resume();route();setInterval(expire,30000)}
+boot(init);
 })();
 </script>
 </body>
