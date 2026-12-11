@@ -2,7 +2,7 @@
 """Muzey backend: Python (standart kutubxona) + SQLite.
 Ishga tushirish:  python server.py   ->  http://127.0.0.1:8000
 """
-import json, os, sqlite3, sys
+import datetime, json, os, sqlite3, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -70,6 +70,14 @@ def put_state(d):
                        for m in d.get("memories", [])])
 
 
+def _iso_date(v):
+    """Sana YYYY-MM-DD bo‘lmasa, bugungi sana olinadi."""
+    try:
+        return datetime.date.fromisoformat(str(v)[:10]).isoformat()
+    except ValueError:
+        return datetime.date.today().isoformat()
+
+
 def add_memory(d):
     """Yangi xotirani tekshirib, SQL ga parametrli so‘rov bilan yozadi."""
     if not isinstance(d, dict):
@@ -81,7 +89,7 @@ def add_memory(d):
         raise ValueError("matn 10–600 belgi bo‘lishi kerak")
     with conn() as c:
         c.execute("INSERT INTO memories(author,mood,body,created) VALUES (?,?,?,?)",
-                  (str(d.get("name", ""))[:40], mood, text, str(d.get("date", ""))[:10]))
+                  (str(d.get("name", ""))[:40], mood, text, _iso_date(d.get("date"))))
 
 
 def stats(period):
