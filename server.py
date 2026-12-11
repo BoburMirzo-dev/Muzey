@@ -9,6 +9,7 @@ from urllib.parse import urlparse, parse_qs
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "muzey.db")
 MAX_BODY = 2_000_000
+MOODS = ("Faxr", "Hayrat", "Sog‘inch", "Ilhom")
 
 
 def conn():
@@ -69,6 +70,20 @@ def put_state(d):
                        for m in d.get("memories", [])])
 
 
+def add_memory(d):
+    """Yangi xotirani tekshirib, SQL ga parametrli so‘rov bilan yozadi."""
+    if not isinstance(d, dict):
+        raise ValueError("noto‘g‘ri so‘rov")
+    mood, text = d.get("mood"), str(d.get("text", "")).strip()
+    if mood not in MOODS:
+        raise ValueError("tuyg‘u noto‘g‘ri")
+    if not 10 <= len(text) <= 600:
+        raise ValueError("matn 10–600 belgi bo‘lishi kerak")
+    with conn() as c:
+        c.execute("INSERT INTO memories(author,mood,body,created) VALUES (?,?,?,?)",
+                  (str(d.get("name", ""))[:40], mood, text, str(d.get("date", ""))[:10]))
+
+
 def stats(period):
     n = 7 if period == "m" else 10   # oy (YYYY-MM) yoki kun (YYYY-MM-DD)
     sql = ("SELECT substr(visit_date,1,%d) AS period, COUNT(*) AS orders, SUM(persons) AS tickets,"
@@ -84,6 +99,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(raw)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(raw)
 
@@ -96,7 +113,21 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, get_state())
         if u.path == "/api/stats":
             return self._send(200, stats(parse_qs(u.query).get("period", ["d"])[0]))
+        if u.path == "/api/health":
+            return self._send(200, {"ok": True})
         self._send(404, {"error": "topilmadi"})
+
+    def do_POST(self):
+        if urlparse(self.path).path != "/api/memories":
+            return self._send(404, {"error": "topilmadi"})
+        n = int(self.headers.get("Content-Length") or 0)
+        if not 0 < n <= 10_000:
+            return self._send(413, {"error": "so‘rov hajmi noto‘g‘ri"})
+        try:
+            add_memory(json.loads(self.rfile.read(n)))
+            self._send(201, {"ok": True})
+        except (ValueError, TypeError, sqlite3.Error) as e:
+            self._send(400, {"error": str(e)})
 
     def do_PUT(self):
         if urlparse(self.path).path != "/api/state":
