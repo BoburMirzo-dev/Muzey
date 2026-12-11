@@ -1,5 +1,9 @@
 # O‘zgarishlar tarixi
 
+## [1.0.0]
+### Xavfsizlik
+- `PUT /api/state` orqali yuborilgan xotiralar ham serverda tekshiriladi (tuyg‘u, uzunlik, sana).
+
 ## [0.9.0]
 ### Qo‘shildi
 - Xotira daftari (`POST /api/memories`), tuyg‘u va matn tekshiruvi.

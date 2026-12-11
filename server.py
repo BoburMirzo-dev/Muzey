@@ -66,8 +66,7 @@ def put_state(d):
             c.executemany("INSERT INTO bookings(session_id,visitor) VALUES (?,?)",
                           [(int(s["id"]), str(v)) for v in s.get("booked", [])])
         c.executemany("INSERT INTO memories(author,mood,body,created) VALUES (?,?,?,?)",
-                      [(m.get("name", ""), m["mood"], m["text"], m.get("date"))
-                       for m in d.get("memories", [])])
+                      [clean_memory(m) for m in d.get("memories", [])])
 
 
 def _iso_date(v):
@@ -78,8 +77,8 @@ def _iso_date(v):
         return datetime.date.today().isoformat()
 
 
-def add_memory(d):
-    """Yangi xotirani tekshirib, SQL ga parametrli so‘rov bilan yozadi."""
+def clean_memory(d):
+    """Xotirani tekshiradi va (author, mood, body, created) qaytaradi."""
     if not isinstance(d, dict):
         raise ValueError("noto‘g‘ri so‘rov")
     mood, text = d.get("mood"), str(d.get("text", "")).strip()
@@ -87,9 +86,14 @@ def add_memory(d):
         raise ValueError("tuyg‘u noto‘g‘ri")
     if not 10 <= len(text) <= 600:
         raise ValueError("matn 10–600 belgi bo‘lishi kerak")
+    return (str(d.get("name", ""))[:40], mood, text, _iso_date(d.get("date")))
+
+
+def add_memory(d):
+    """Yangi xotirani tekshirib, SQL ga parametrli so‘rov bilan yozadi."""
+    row = clean_memory(d)
     with conn() as c:
-        c.execute("INSERT INTO memories(author,mood,body,created) VALUES (?,?,?,?)",
-                  (str(d.get("name", ""))[:40], mood, text, _iso_date(d.get("date"))))
+        c.execute("INSERT INTO memories(author,mood,body,created) VALUES (?,?,?,?)", row)
 
 
 def stats(period):
