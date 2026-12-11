@@ -8,7 +8,7 @@ from urllib.parse import urlparse, parse_qs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "muzey.db")
-MAX_BODY = 2_000_000
+MAX_BODY = 1_000_000
 
 
 def conn():
