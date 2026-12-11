@@ -2,7 +2,7 @@
 """Muzey backend: Python (standart kutubxona) + SQLite.
 Ishga tushirish:  python server.py   ->  http://127.0.0.1:8000
 """
-import json, os, sqlite3
+import json, os, sqlite3, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -145,7 +145,25 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+def lan_ip():
+    import socket
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as x:
+            x.connect(("10.255.255.255", 1))
+            return x.getsockname()[0]
+    except OSError:
+        return "kompyuter-IP"
+
+
 if __name__ == "__main__":
+    # Faqat shu kompyuterda:  python server.py
+    # Telefondan ham ochish:  python server.py --lan   (bir xil Wi-Fi kerak)
+    lan = "--lan" in sys.argv
+    host, port = ("0.0.0.0" if lan else "127.0.0.1"), 8000
     init()
-    print("Muzey server: http://127.0.0.1:8000  (to‘xtatish: Ctrl+C)")
-    ThreadingHTTPServer(("127.0.0.1", 8000), Handler).serve_forever()
+    print("Kompyuterda:  http://127.0.0.1:%d" % port)
+    if lan:
+        print("Telefonda:    http://%s:%d" % (lan_ip(), port))
+        print("Diqqat: server tarmoqdagi hamma qurilmaga ochiq — faqat ishonchli Wi-Fi da ishlating.")
+    print("(to‘xtatish: Ctrl+C)")
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
